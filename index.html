@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JESSE — The Base Dive | @jessepollak</title>
+<meta name="description" content="Tap Jesse Pollak's photo and dive from the sky to the onchain earth — his life, Coinbase, and the birth of Base, chapter by chapter. Unofficial fan tribute by @Novelp99.">
+<meta property="og:title" content="JESSE — The Base Dive 🟦">
+<meta property="og:description" content="An infinite zoom dive through Jesse Pollak, Coinbase and Base history. Based On Base.">
+<meta property="og:image" content="jesse.jpg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;background:#01030f}
+a{color:#8db4ff}
+#sky{position:fixed;inset:0;transition:background 1.2s ease;background:linear-gradient(#01030f,#04104a 55%,#0000ff33)}
+#stars{position:fixed;inset:0;pointer-events:none;opacity:.9;transition:opacity 1s}
+#rings{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+.ring{position:absolute;border:2px solid #4d7cff55;border-radius:50%;animation:zoomring 7s linear infinite}
+.ring:nth-child(2){animation-delay:-1.75s}.ring:nth-child(3){animation-delay:-3.5s}.ring:nth-child(4){animation-delay:-5.25s}
+@keyframes zoomring{0%{width:40px;height:40px;opacity:0}18%{opacity:1}100%{width:140vmax;height:140vmax;opacity:0}}
+.dj{position:fixed;width:230px;height:230px;pointer-events:none;z-index:5;mix-blend-mode:screen}
+.dj i{position:absolute;inset:0;display:block;clip-path:polygon(50% 50%,0 100%,38% 100%);opacity:.55;transform-origin:50% 50%;animation:sweep 4.5s ease-in-out infinite alternate}
+.dj b{position:absolute;width:22px;height:22px;border-radius:50%;left:calc(50% - 11px);top:calc(50% - 11px);animation:blink 1.1s steps(2) infinite}
+.dj.tl{left:-105px;top:-105px}.dj.tr{right:-105px;top:-105px;transform:scaleX(-1)}.dj.bl{left:-105px;bottom:-105px;transform:scaleY(-1)}.dj.br{right:-105px;bottom:-105px;transform:scale(-1)}
+.dj.tl i{background:linear-gradient(#00d4ffcc,transparent)}.dj.tl b{background:#00d4ff;box-shadow:0 0 35px 14px #00d4ff}
+.dj.tr i{background:linear-gradient(#ff3df2cc,transparent);animation-delay:-1s}.dj.tr b{background:#ff3df2;box-shadow:0 0 35px 14px #ff3df2;animation-delay:.27s}
+.dj.bl i{background:linear-gradient(#0000ffdd,transparent);animation-delay:-2s}.dj.bl b{background:#4d7cff;box-shadow:0 0 35px 14px #0000ff;animation-delay:.55s}
+.dj.br i{background:linear-gradient(#00ffb0cc,transparent);animation-delay:-3s}.dj.br b{background:#00ffb0;box-shadow:0 0 35px 14px #00ffb0;animation-delay:.82s}
+@keyframes sweep{from{transform:rotate(-18deg)}to{transform:rotate(42deg)}}
+@keyframes blink{50%{opacity:.25}}
+#app{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
+.square{width:30px;height:30px;background:#0000ff;border-radius:8px;box-shadow:0 0 22px #0000ff,inset 0 2px 3px #ffffff88;transform:rotateX(18deg) rotateY(-18deg);animation:floaty 4s ease-in-out infinite;flex:0 0 auto}
+@keyframes floaty{50%{transform:rotateX(-8deg) rotateY(20deg) translateY(-4px)}}
+header .t{font-weight:950;letter-spacing:.14em;font-size:14px}
+header .s{font-size:9px;letter-spacing:.16em;color:#bcd0ff}
+#alt{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+#alt b{font-size:16px;white-space:nowrap}#alt span{display:block;font-size:9px;letter-spacing:.22em;color:#bcd0ff}
+.iconbtn{background:#0a1230dd;border:1px solid #3350aa;color:#fff;border-radius:12px;padding:9px 11px;font-weight:800;cursor:pointer}
+#bar{height:5px;margin:6px 14px 0;background:#ffffff22;border-radius:99px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#0000ff,#00d4ff,#ff3df2);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#stage{flex:1;display:grid;place-items:center;padding:12px 16px 74px;perspective:1100px;min-height:0}
+.card{width:min(560px,100%);max-height:100%;overflow:auto;scrollbar-width:none;background:linear-gradient(160deg,#0b1538f2,#050a22f5);border:1px solid #3c5cc9;border-radius:28px;padding:24px 22px;box-shadow:0 30px 90px #000c,0 0 0 6px #0000ff14,0 0 70px #0000ff33;text-align:center;will-change:transform,opacity,filter}
+.card::-webkit-scrollbar{display:none}
+.era{display:inline-block;padding:6px 12px;border-radius:99px;background:#0000ff;font-size:10px;font-weight:950;letter-spacing:.22em}
+.era.jesse{background:linear-gradient(90deg,#0000ff,#7a2bff)} .era.coin{background:#123a9e} .era.vision{background:linear-gradient(90deg,#ff3df2,#0000ff)}
+.date{margin-top:14px;font-size:13px;font-weight:900;letter-spacing:.28em;color:#7ee7ff}
+h1{font-size:clamp(28px,7vw,46px);line-height:1.02;margin:10px 0 12px;letter-spacing:-.02em}
+p{font-size:16.5px;line-height:1.62;color:#e6ecff;margin:0 auto;max-width:46ch}
+.quote{margin:16px auto 0;padding:14px;border-left:4px solid #0000ff;background:#0000ff1c;border-radius:12px;font-size:18px;font-weight:850;line-height:1.35}
+.src{margin-top:16px;font-size:12px}.src a{text-decoration:none;border-bottom:1px dotted}
+.portal{margin:18px auto 2px;width:92px;height:92px;border-radius:50%;border:2px solid #5f86ff;display:grid;place-items:center;background:radial-gradient(circle,#0000ff88,#02061c 68%);box-shadow:0 0 35px #0000ff88,inset 0 0 25px #000;cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+.portal span{font-size:9px;font-weight:950;letter-spacing:.14em;padding:8px}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 55px #0000ffcc,inset 0 0 25px #000}}
+.photo{width:min(300px,72vw);aspect-ratio:1;object-fit:cover;image-rendering:pixelated;border-radius:26px;border:3px solid #4d7cff;box-shadow:0 0 0 8px #0000ff22,0 0 80px #0000ff99;cursor:pointer;animation:hero 3.5s ease-in-out infinite}
+@keyframes hero{50%{transform:translateY(-8px) rotate(-1deg) scale(1.02)}}
+.big{font-size:clamp(44px,13vw,78px);font-weight:1000;letter-spacing:-.04em;line-height:.9;margin:14px 0 4px}
+.tap{font-weight:950;letter-spacing:.2em;color:#7ee7ff;animation:blink 1.4s infinite;font-size:12px;margin-top:14px}
+nav{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:center;gap:10px;padding:0 76px}
+nav button{border:0;cursor:pointer;border-radius:16px;padding:14px 18px;font-weight:950;font-size:14px}
+#back{background:#0a1230e6;color:#fff;border:1px solid #3350aa}
+#next{background:linear-gradient(90deg,#0000ff,#2457ff);color:#fff;box-shadow:0 10px 35px #0000ff88;min-width:170px}
+nav button:disabled{opacity:.35}
+#badge{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:#050a22ee;border:1px solid #3c5cc9;color:#fff;text-decoration:none;font-weight:950;font-size:12px;padding:10px 12px;border-radius:99px;box-shadow:0 0 25px #0000ff55}
+#badge i{color:#7ee7ff;font-style:normal}
+#count{position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;font-size:11px;font-weight:900;letter-spacing:.12em;color:#bcd0ff;background:#050a22cc;padding:8px 10px;border-radius:99px;border:1px solid #263b7d}
+.diveOut{animation:diveOut .62s cubic-bezier(.6,0,.9,.4) forwards}
+.diveIn{animation:diveIn .78s cubic-bezier(.12,.8,.18,1) both}
+.upOut{animation:upOut .5s ease-in forwards}.upIn{animation:upIn .6s ease-out both}
+@keyframes diveOut{to{transform:scale(3.4) rotate(2deg);opacity:0;filter:blur(14px)}}
+@keyframes diveIn{0%{transform:scale(.12) translateY(60px);opacity:0;filter:blur(10px)}65%{opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+@keyframes upOut{to{transform:scale(.15);opacity:0;filter:blur(8px)}}
+@keyframes upIn{from{transform:scale(2.6);opacity:0;filter:blur(12px)}to{transform:scale(1);opacity:1}}
+#list{position:fixed;inset:0;z-index:50;background:#02061cf5;display:none;padding:22px 16px 90px;overflow:auto}
+#list.open{display:block}
+.item{display:flex;gap:12px;width:100%;text-align:left;background:#0a1230;color:#fff;border:1px solid #263b7d;border-radius:16px;padding:13px;margin:8px 0;cursor:pointer}
+.item b{color:#7ee7ff;font-size:12px;min-width:74px}.item span{font-weight:750;line-height:1.3}
+.real{width:100%;max-height:205px;object-fit:cover;object-position:center 22%;border-radius:18px;border:1px solid #3c5cc9;margin:0 0 16px;box-shadow:0 18px 50px #000a}
+.small{font-size:11.5px;color:#9fb2e8;line-height:1.5;margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.links a{background:#0d1a4d;border:1px solid #3350aa;padding:10px 13px;border-radius:99px;text-decoration:none;font-weight:850;font-size:13px;color:#fff}
+@media(max-width:560px){nav{padding:0 12px 42px} #next{min-width:150px} #stage{padding-bottom:118px} .card{padding:20px 18px} p{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.dj{display:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div><canvas id="stars"></canvas>
+<div id="rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+<div class="dj tl"><i></i><b></b></div><div class="dj tr"><i></i><b></b></div><div class="dj bl"><i></i><b></b></div><div class="dj br"><i></i><b></b></div>
+<div id="app">
+ <header><div class="square"></div><div><div class="t">THE BASE DIVE</div><div class="s">JESSE POLLAK · SKY TO ONCHAIN EARTH</div></div>
+ <div id="alt"><b id="altV">100.0 km</b><span>ALTITUDE</span></div>
+ <button class="iconbtn" id="muteBtn" aria-label="Sound on or off">♪</button><button class="iconbtn" id="listBtn" aria-label="All chapters">☰</button></header>
+ <div id="bar"><div id="fill"></div></div>
+ <main id="stage"></main>
+</div>
+<nav><button id="back">↑ Back</button><button id="next">DIVE DEEPER ↓</button></nav>
+<a id="badge" href="https://x.com/Novelp99" target="_blank" rel="noopener"><i>𝕏</i> @Novelp99</a>
+<div id="count"></div>
+<section id="list"><button class="iconbtn" id="closeList">✕ Close</button><h2>All chapters</h2><div id="items"></div>
+<p class="small">Unofficial fan tribute by @Novelp99. Not affiliated with Jesse Pollak, Base or Coinbase. Every chapter links its source; no invented milestones, quotes or numbers. Photos: Brian Armstrong — TechCrunch, CC BY 2.0 via Wikimedia Commons; Jesse Pollak stage photo — public X post; entry PFP provided by @Novelp99.</p></section>
+<script>
+const C=[
+["THE BEGINNING","jesse","JESSE","A kid from Washington, D.C.","Jesse Pollak grew up in Washington, D.C. and went to a Quaker school through high school. He later credited Quaker values — simplicity, community, equality and stewardship — with shaping how he would build Base.","https://rebelaudio.ai/episode/s11-e8-jesse-pollak-base-and-coinbase-4wwh7tyb?t=0"],
+["2011 — 2013","jesse","JESSE","Pomona, code, and a dropout decision","He studied computer science at Pomona College, co-founded the 5C Hackathon in 2012, and left school to build a Bay Area startup. Remarkably, he did not start coding until his senior year of high school.","https://magazine.pomona.edu/category/features/page/22/"],
+["25 JAN 1983","coin","BRIAN ARMSTRONG","Brian Armstrong enters the story","Born near San Jose, California, Brian Armstrong would become co-founder, chairman and CEO of Coinbase — the man who, decades later, would hand Jesse the mandate that became Base.","https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)"],
+["2010 — 2011","coin","BRIAN ARMSTRONG","A whitepaper, then Airbnb","Brian read Satoshi Nakamoto's Bitcoin whitepaper in 2010, then joined Airbnb as a software engineer in 2011. Watching money struggle to cross borders in some 190 countries, he started coding a bitcoin platform nights and weekends.","https://beincrypto.com/learn/who-is-brian-armstrong/"],
+["JUNE 2012","coin","COINBASE","Meanwhile: Coinbase is born","In San Francisco, former Airbnb engineer Brian Armstrong founded Coinbase, later joined by former Goldman Sachs trader Fred Ehrsam. Armstrong went through Y Combinator with $150,000. Jesse's future home had just appeared.","https://en.wikipedia.org/wiki/Coinbase"],
+["2013","jesse","JESSE","Clef: killing passwords","Jesse co-founded Clef in San Francisco — mobile two-factor, passwordless authentication for websites. Long before passkeys were normal, he was already trying to delete the password.","https://en.wikipedia.org/wiki/Clef_(app)"],
+["MAY 2014","jesse","JESSE","Bitcoin at $447","Jesse created his Coinbase account when Bitcoin was $447 and Ethereum had not even launched. Clef was adopted by 25+ digital-currency businesses, including Bitfinex, BitMEX and Paxful.","https://medium.com/@p/im-joining-coinbase-7144c6f70e07"],
+["2014","coin","COINBASE","Coinbase hits one million users","Coinbase grew to one million users, insured the bitcoin on its servers, and launched Vault for secure storage. Crypto was still tiny — and already growing fast.","https://en.wikipedia.org/wiki/Coinbase"],
+["2014 — 2017","jesse","JESSE","One million websites, hard lesson","Clef grew to 10 people, raised $2.2 million and powered logins on more than a million websites. But businesses would not pay enough for it. Jesse learned the hardest builder lesson: loved is not the same as sustainable.","https://medium.com/@p/im-joining-coinbase-7144c6f70e07"],
+["MAY 2016","coin","COINBASE","GDAX era","Coinbase rebranded its professional exchange as GDAX, the Global Digital Asset Exchange — the trading engine Jesse would soon help lead.","https://en.wikipedia.org/wiki/Coinbase"],
+["MARCH 2017","jesse","JESSE","Clef joins Twilio. Jesse chooses crypto","Clef's team joined Twilio. Jesse made a different choice: after five years killing passwords, he wanted to work on cryptocurrency full-time. Many bios get this wrong — Coinbase never acquired Clef.","https://medium.com/two-factor-authenticity/clef-is-joining-twilio-47b936cafd2e"],
+["23 MAY 2017","jesse","JESSE","“I'm joining Coinbase”","Jesse announced it himself in a post that now reads like history. The password killer walked into the biggest crypto company in America — and stayed to change it from inside.","https://medium.com/@p/im-joining-coinbase-7144c6f70e07"],
+["2017","coin","COINBASE","Toshi: the wallet seed","Coinbase launched Toshi in-house, a mobile Ethereum wallet with a dapp browser. It would become Coinbase Wallet, then one day the Base App — a thread running straight through Jesse's story.","https://www.theblock.co/learn/security/what-is-coinbase-wallet-311565"],
+["2017 — 2021","jesse","JESSE","He runs the consumer machine","Jesse led all of Coinbase's consumer-facing engineering — Coinbase, Coinbase Pro and Coinbase Wallet — growing his team from three people to about 250 through crypto's wildest cycles.","https://us.money2020.com/agenda/speakers/jesse-pollak-s103-116228"],
+["AUGUST 2018","coin","COINBASE","Goodbye Toshi, hello Coinbase Wallet","Toshi became Coinbase Wallet, with private keys secured by the phone's Secure Enclave and biometrics. Self-custody got a mainstream front door.","https://www.coinbase.com/blog/goodbye-toshi-hello-coinbase-wallet-the-easiest-and-most-secure-crypto"],
+["23 OCT 2018","coin","COINBASE","USDC arrives","Coinbase added Circle's USDC, its first stablecoin, as co-founders of the CENTRE Consortium. Years later, USDC would become the dollar of Base.","https://www.coindesk.com/markets/2018/10/23/coinbase-adds-its-first-stablecoin-tied-to-the-us-dollar"],
+["31 DEC 2020","coin","COINBASE","43 million verified users","Coinbase's SEC filing reported 43 million verified users and 2.8 million monthly transacting users at the end of 2020. The onramp Jesse would later point onchain was enormous.","https://www.sec.gov/Archives/edgar/data/1679788/000162828021005373/coinbaseglobalincs-1a2.htm"],
+["14 APRIL 2021","coin","COINBASE","COIN rings the Nasdaq bell","Coinbase went public through a direct listing under COIN. A crypto company, on the Nasdaq, in the open. The next question was Jesse's: what now?","https://www.coindesk.com/markets/2021/04/14/coinbase-direct-listing-gets-100b-valuation-as-share-price-jumps-in-nasdaq-debut/amp/"],
+["THE CEO","coin","BRIAN ARMSTRONG","Brian: economic freedom","Coinbase's CEO built the company inside the regulated system, not outside it — and kept the mission public: increase economic freedom in the world. Jesse's Base would become that mission's onchain engine.","https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)"],
+["2021","jesse","JESSE","He almost leaves","After building a 250-person team, Jesse was ready for something new. CEO Brian Armstrong gave him a mandate instead: find a way to bring Coinbase onchain. Base begins in that conversation.","https://www.techflowpost.com/en-US/article/18198"],
+["2021 — 2022","jesse","JESSE","The $1 billion DAO pitch: rejected","Jesse first pitched turning Coinbase into a DAO, with $1 billion and 60 employees. Executives said no. Most people would stop there. He kept going for a year and a half.","https://www.techflowpost.com/en-US/article/18198"],
+["2022","jesse","JESSE","First, a platform","The conclusion that changed everything: before Coinbase could go onchain, it needed an actual software platform for builders. That platform became Base.","https://www.techflowpost.com/en-US/article/18198"],
+["2022 — 2023","jesse","JESSE","Head of Protocols","By launch, Jesse was lead for Base and head of protocols at Coinbase — the builder inside the exchange, building the chain the exchange would plug into.","https://techcrunch.com/2023/02/23/coinbase-launches-blockchain-base-to-help-developers-build-dapps-on-chain/"],
+["23 FEB 2023","base","BASE","BASE is announced 🟦","Coinbase unveiled Base: a secure, low-cost Ethereum Layer 2 on the MIT-licensed OP Stack, built with Optimism, with no network-token plans at the time. Jesse's goal was simple and huge.","https://www.coinbase.com/blog/introducing-base","“Make onchain the next online.”"],
+["13 JULY 2023","base","BASE","Mainnet opens for builders","Builders got mainnet first, deploying before the public arrived — early deployers could earn a Genesis Builder NFT. Jesse's order of operations: builders first, always.","https://www.base.org/blog/base-mainnet-is-open-for-builders"],
+["9 AUGUST 2023","base","BASE","Base opens to everyone","Public mainnet launched with around 100 projects and dApps reported available. A public company had shipped a public blockchain.","https://www.fireblocks.com/blog/fireblocks-launches-support-for-coinbases-base-and-daapp-ecosystem"],
+["AUGUST 2023","base","BASE","Onchain Summer ☀️","A month-long festival with 50+ builders, brands, artists and creators, plus grants for art, websites and protocols. Jesse turned a chain launch into a culture.","https://paragraph.com/@base-8/it-s-onchain-summer-and-base-is-open-for-bridging.md"],
+["10 AUG 2023","base","BASE","friend.tech fever","The invite-only social app began public beta on Base, letting people tokenize themselves. Base learned in week one what viral feels like.","https://techcrunch.com/2023/08/28/friend-tech-daily-transactions-drop/"],
+["28 AUG 2023","base","BASE","Aerodrome takes off","Velodrome deployed Aerodrome, a DEX on Base backed by 20+ partners. It would become the liquidity heart of the chain.","https://www.theblock.co/news/ecosystems/2023-08-28-velodrome-to-launch-new-dex-on-coinbases-base-network-247698"],
+["5 SEPT 2023","base","BASE","Native USDC","Circle made USDC native on Base, replacing bridged USDbC. The dollar of Base was home.","https://www.circle.com/blog/usdc-now-available-natively-on-base"],
+["26 JAN 2024","base","BASE","Farcaster Frames","Frames turned social posts into interactive apps. By early February, nearly 70% of Farcaster user transactions were reported coming from Base.","https://unchainedcrypto.com/farcasters-user-base-skyrockets-nearly-500-after-frames-launch/"],
+["13 MARCH 2024","base","BASE","Blobs make Base cheap","Ethereum's Dencun upgrade brought EIP-4844 data blobs, and Base fees fell dramatically. Cents became fractions of a cent.","https://unchainedcrypto.com/dencun-day-one-ethereum-layer-2-networks-see-drastic-drop-in-transaction-fees/"],
+["7 APRIL 2024","base","BASE","$4 billion TVL","L2BEAT data put Base at $4.15 billion TVL, with 50.34 million transactions in 30 days. The platform bet was working.","https://cointelegraph.com/news/coinbase-base-tvl-4-billion-transactions-beating-ethereum"],
+["23 APRIL 2024","jesse","JESSE","Based Memes","In a lightning talk, Jesse framed the vision: bring the entire world onchain and build a global onchain economy that increases innovation, creativity and freedom — memes included.","https://streameth.org/base/base-2024?tab=live&v=yt-eb-_QM8MZC4"],
+["THE WORD","jesse","JESSE","What “based” means to Jesse","Working hard. Doing the right thing. Staying optimistic. Pushing boundaries with creativity. Team over individual. A meme word, turned into an operating system.","https://ceointerviews.ai/interview/3196447/"],
+["30 MAY 2024","jesse","JESSE","Fortune profiles the builder","Fortune profiled Jesse after Base, in Q1 2024, saw twice Ethereum's transactions and over $56 million in revenue. His line said everything.","https://www.techflowpost.com/en-US/article/18198","“I feel like I was born to do this.”"],
+["3 JUNE 2024","base","BASE","Onchain Summer II","A second summer: a month-long buildathon and more than 600 ETH in prizes, grants and gas credits from Base and partners.","https://www.base.org/blog/onchain-summer-ii-is-coming"],
+["5 JUNE 2024","base","BASE","Smart Wallet: no seed phrase","Coinbase launched passkey Smart Wallets — no seed phrases, no extensions. The man who spent five years killing passwords watched crypto finally kill the seed phrase.","https://unchainedcrypto.com/coinbase-launches-its-smart-wallets-dubbing-it-cryptos-iphone-moment/"],
+["31 JULY 2024","jesse","JESSE","BaseCamp 001","Jesse, Creator of Base, spoke at the first BaseCamp in Idyllwild, California — one year of mainnet, learnings on the table, builders in the mountains.","https://basecamp2024.splashthat.com/"],
+["21 AUG 2024","jesse","JESSE","jesse.base.eth","Basenames launched on ENS; over 200,000 base.eth names were minted in the first week. Jesse posted as jesse.base.eth with the mantra he never drops.","https://bitcoinke.io/2024/08/base-surpasses-one-million-daily-active-addresses/","“To be clear, it's still day one.”"],
+["9 SEPT 2024","base","BASE","Summer never ends","Onchain Summer II reported over $5 million in onchain revenue for builders and creators, 2M+ unique wallets and 24M+ assets minted.","https://www.base.org/blog/summer-never-ends"],
+["12 SEPT 2024","base","BASE","cbBTC goes live","Coinbase wrapped bitcoin arrived on Ethereum and Base, backed 1:1 by BTC at Coinbase, with Aerodrome and Curve among early DeFi supporters.","https://www.coindesk.com/business/2024/09/12/coinbases-wrapped-bitcoin-cbbtc-goes-live"],
+["23 SEPT 2024","base","BASE","Base Around the World 🌍","Regional buildathons for Africa, India, Southeast Asia and Latin America, with 100 ETH in prizes. Base was never meant to be a San Francisco chain.","https://www.base.org/blog/base-is-meeting-builders-around-the-world"],
+["30 SEPT 2024","jesse","JESSE","Jesse takes the Wallet too","In addition to Base, Jesse would lead Coinbase Wallet and join Coinbase's executive team — accelerating the mission of a billion people and a million builders onchain.","https://www.coindesk.com/markets/2024/10/01/base-creator-jesse-pollak-tapped-to-lead-coinbases-wallet-team"],
+["30 OCT 2024","base","BASE","Fault proofs, permissionless","Anyone could now propose Base state claims and challenge faulty ones within 3.5 days. Decentralization stopped being a roadmap slide.","https://www.base.org/blog/fault-proofs-are-now-live-on-base-mainnet"],
+["26 NOV 2024","base","BASE","$10 billion TVL","Base reportedly passed $10 billion TVL for the first time and hit a record 106 transactions per second that day.","https://cointelegraph.com/news/ethereum-l2s-record-51-b-tvl-205-yearly-growth"],
+["16 APRIL 2025","jesse","JESSE","Content coins — and backlash","Base coined its “Base is for everyone” post on Zora; it surged, crashed, and drew criticism. Jesse defended creators earning from content, while Base clarified these were not official network tokens. Builder, in public, taking the heat.","https://www.fxstreet.com/cryptocurrencies/news/bases-jesse-pollak-introduces-content-coins-as-alternative-to-memes-base-is-for-everyone-coin-causes-stir-202504170740"],
+["25 APRIL 2025","base","BASE","Base Batches 001","A global buildathon in six regional batches — Devfolio later reported 1,200+ projects from close to 3,000 builders.","https://devfolio.co/blog/base-batches-2025-recap/"],
+["29 APRIL 2025","base","BASE","Stage 1 decentralization","Permissionless fault proofs plus a Security Council of 10 independent entities. Under Jesse, Base kept its decentralization promise in code.","https://www.base.org/blog/base-has-reached-stage-1-decentralization"],
+["16 JULY 2025","base","BASE","Flashblocks: 200ms","Flashblocks streamed sub-blocks on mainnet, cutting effective block times from two seconds to 200 milliseconds.","https://www.base.org/blog/flashblocks-deep-dive"],
+["16 JULY 2025","jesse","JESSE","A New Day One: the Base App","Coinbase Wallet became the Base App — wallet, trading, payments, Farcaster social, messaging and mini-apps. Jesse's biggest consumer bet: the everything app, onchain.","https://unchainedcrypto.com/base-rebrands-to-basechain-coinbase-wallet-becomes-base-app/"],
+["15 SEPT 2025","jesse","JESSE","“Exploring a network token”","At BaseCamp in Stowe, Vermont, Jesse said Base would explore a network token — early, on Ethereum, with regulators. He also called Base a bridge, not an island.","https://www.coindesk.com/business/2025/09/15/base-explores-issuing-native-token-says-creator-jesse-pollak"],
+["4 DEC 2025","base","BASE","Base–Solana bridge live","Secured by Chainlink CCIP alongside Coinbase, the bridge let Solana assets flow into Base apps like Zora, Aerodrome and Relay.","https://www.base.org/blog/base-solana-bridge"],
+["17 DEC 2025","base","BASE","Base App opens in 140+ countries","After a waitlist Brian Armstrong put at about 1.5 million people, the Base App opened globally.","https://api.news.bitcoin.com/base-app-goes-live-across-140-countries-as-coinbase-pushes-social-trading-toward-the-mainstream/"],
+["18 FEB 2026","base","BASE","Base takes its own stack","Base announced moving from the OP Stack to a unified base/base stack built on open-source components including Reth, targeting six smaller hard forks a year.","https://www.base.org/blog/next-chapter-for-base-chain-1"],
+["28 MAY 2026","base","BASE","Azul activates","Base V1, Azul, activated on mainnet — same chain ID 8453, same contracts and EVM behaviour for developers, new engine underneath.","https://chainstack.com/base-migration-op-stack/"],
+["15 JULY 2026","jesse","JESSE","The honest pivot","Jesse handed the consumer Base App back to Coinbase, admitting his social and creator-coin bet had fallen short, and refocused Base on trading, payments and AI agents. Few leaders say “I was wrong” in public. He did.","https://decrypt.co/373574/base-jesse-pollak-steps-back-social-bet-wrong"],
+["24 AUG 2026","base","BASE","Tokenized stocks on Base","Coinbase debuted tokenized U.S. stocks on Base for eligible investors outside the US, starting with Apple, Nvidia, Meta and Alphabet, held 1:1 with a regulated custodian.","https://Www.coindesk.com/business/2026/08/24/coinbase-debuts-tokenized-stocks-on-base-network-joining-race-to-bring-equities-on-blockchain"],
+["5 NOV 2026","base","BASE","Denim: five blocks a second","Denim changed Base from one canonical block every two seconds to five complete canonical blocks per second. Flashblocks retired — speed became native.","https://docs.base.org/upgrades/denim/200ms-blocks"],
+["DAY ONE, ALWAYS","vision","VISION","The blockchain for global finance","From a Quaker school in D.C. to killing passwords, to a rejected DAO pitch, to a blue square the whole internet knows. Jesse's stated aim now: build the blockchain for global finance. And if you ask him, it is still day one.","https://unchainedcrypto.com/cobie-takes-charge-of-coinbases-base-app/"]
+];
+const PHOTOS={"Brian Armstrong enters the story":["brian.jpg","Brian Armstrong, TechCrunch Disrupt 2018 · TechCrunch, CC BY 2.0, Wikimedia Commons"],"A whitepaper, then Airbnb":["brian.jpg","Brian Armstrong · TechCrunch, CC BY 2.0, Wikimedia Commons"],"Meanwhile: Coinbase is born":["brian.jpg","Brian Armstrong · TechCrunch, CC BY 2.0, Wikimedia Commons"],"BASE is announced 🟦":["jesse-real.jpg","Jesse Pollak on stage — public X photo"],"Based Memes":["jesse-real.jpg","Jesse Pollak: it's up to us to bring the world onchain — public X photo"],"The blockchain for global finance":["jesse-real.jpg","Jesse Pollak on stage — public X photo"]};
+const stage=document.getElementById('stage'),fill=document.getElementById('fill'),altV=document.getElementById('altV'),count=document.getElementById('count');
+const sky=document.getElementById('sky'),stars=document.getElementById('stars');
+let i=-1,busy=false,audioStarted=false;
+/* Song: drop song.mp3 beside this file. Starts on first photo tap; silently fine if missing. */
+const song=new Audio('song.mp3');song.loop=true;song.preload='auto';song.addEventListener('error',()=>{});
+function startSong(){if(audioStarted)return;audioStarted=true;try{const p=song.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+const skies=["linear-gradient(#01030f,#04104a 55%,#0000ff33)","linear-gradient(#02103f,#07307e 55%,#0a5cff55)","linear-gradient(#07307e,#0a63c9 50%,#62c7ff88)","linear-gradient(#0a63c9,#3fb6e8 45%,#ffd9a0aa)","linear-gradient(#123a7a,#7a3a8e 48%,#ff8a5c99)","linear-gradient(#050a2a,#0a1e6e 45%,#0000ff66 80%,#00ffb033)"];
+function paint(){
+ const p=i<0?0:(i+1)/C.length;
+ sky.style.background=skies[Math.min(skies.length-1,Math.floor(p*skies.length))];
+ stars.style.opacity=String(Math.max(.12,1-p*1.15));
+ fill.style.width=(p*100)+'%';
+ altV.textContent=i<0?'100.0 km':(Math.max(0,100*(1-p))).toFixed(1)+' km';
+ count.textContent=i<0?C.length+' CHAPTERS':(i+1)+' / '+C.length;
+ document.getElementById('back').disabled=i<0;
+ document.getElementById('next').textContent=i<0?'TAP THE PHOTO ↓':(i===C.length-1?'↺ DIVE AGAIN':'DIVE DEEPER ↓');
+}
+function home(){return `<article class="card">
+ <img class="photo" id="photo" src="jesse.jpg" alt="Jesse Pollak pixel profile photo">
+ <div class="big">JESSE</div>
+ <div style="font-weight:950;letter-spacing:.3em;color:#bcd0ff">POLLAK · CREATOR OF BASE 🟦</div>
+ <p style="margin-top:14px">From the sky to the onchain earth. ${C.length} real chapters — his life, Coinbase, and the blue square that ate the internet.</p>
+ <div class="tap">👆 TAP HIS PHOTO TO DIVE</div>
+ <div class="links"><a href="https://x.com/jessepollak" target="_blank" rel="noopener">𝕏 @jessepollak</a><a href="https://x.com/base" target="_blank" rel="noopener">𝕏 @base</a><a href="https://base.org" target="_blank" rel="noopener">base.org</a></div>
+ <p class="small">Unofficial fan tribute · Built by @Novelp99 · Scroll, swipe or tap to go deeper</p></article>`}
+function chapter(n){const c=C[n],next=C[n+1];return `<article class="card">
+ <span class="era ${c[1]}">${c[2]} · CHAPTER ${n+1}</span>
+ ${PHOTOS[c[3]]?`<img class="real" src="${PHOTOS[c[3]][0]}" alt="${c[3]}"><p class="small" style="margin:-8px 0 8px">${PHOTOS[c[3]][1]}</p>`:``}<div class="date">${c[0]}</div><h1>${c[3]}</h1><p>${c[4]}</p>
+ ${c[6]?`<div class="quote">${c[6]}</div>`:''}
+ <div class="src"><a href="${c[5]}" target="_blank" rel="noopener">Source ↗</a></div>
+ ${next?`<div class="portal" id="portal" title="Dive deeper"><span>${next[0]}<br>↓</span></div>`
+ :`<div class="links"><a href="https://x.com/jessepollak" target="_blank" rel="noopener">𝕏 @jessepollak</a><a href="https://x.com/base" target="_blank" rel="noopener">Based On Base 🟦</a><a href="https://x.com/Novelp99" target="_blank" rel="noopener">Built by @Novelp99</a></div>
+ <p class="small">You reached the onchain earth. Unofficial fan tribute — not affiliated with Jesse Pollak, Base or Coinbase. Every chapter is sourced; nothing invented.</p>`}
+ </article>`}
+function render(cls){
+ stage.innerHTML=i<0?home():chapter(i);
+ const card=stage.firstElementChild;if(cls)card.classList.add(cls);
+ const ph=document.getElementById('photo');if(ph)ph.onclick=()=>{startSong();go(1)};
+ const po=document.getElementById('portal');if(po)po.onclick=()=>go(1);
+ paint();
+}
+function go(d){
+ if(busy)return;let target=i+d;
+ if(d>0&&i===C.length-1)target=-1;
+ if(target<-1||target>=C.length)return;
+ busy=true;startSong();
+ const card=stage.firstElementChild;if(card)card.classList.add(d>0?'diveOut':'upOut');
+ setTimeout(()=>{i=target;render(d>0?'diveIn':'upIn');busy=false},d>0?600:480);
+}
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('back').onclick=()=>go(-1);
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowUp','ArrowLeft'].includes(e.key))go(-1)});
+let wheelLock=0;
+addEventListener('wheel',e=>{const n=Date.now();if(n-wheelLock<950||Math.abs(e.deltaY)<24)return;wheelLock=n;go(e.deltaY>0?1:-1)},{passive:true});
+let ty=null;
+addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>65&&!document.getElementById('list').classList.contains('open'))go(d>0?1:-1)},{passive:true});
+const list=document.getElementById('list');
+document.getElementById('items').innerHTML=C.map((c,n)=>`<button class="item" data-n="${n}"><b>${c[0]}</b><span>${n+1}. ${c[3]}</span></button>`).join('');
+document.getElementById('listBtn').onclick=()=>list.classList.add('open');
+document.getElementById('closeList').onclick=()=>list.classList.remove('open');
+list.addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;list.classList.remove('open');i=+b.dataset.n;startSong();render('diveIn')});
+const ctx=stars.getContext('2d');let W,H,pts=[];
+function size(){W=stars.width=innerWidth;H=stars.height=innerHeight;pts=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1}))}
+size();addEventListener('resize',size);
+(function draw(){ctx.clearRect(0,0,W,H);for(const p of pts){p.y+=p.z*1.6;if(p.y>H){p.y=-4;p.x=Math.random()*W}ctx.fillStyle=`rgba(200,225,255,${.35+p.z*.6})`;ctx.fillRect(p.x,p.y,p.z*2.2,p.z*7)}requestAnimationFrame(draw)})();
+document.getElementById('muteBtn').onclick=e=>{song.muted=!song.muted;e.currentTarget.textContent=song.muted?'✕':'♪';e.currentTarget.style.opacity=song.muted?.5:1};
+render('diveIn');
+</script>
+</body>
+</html>
