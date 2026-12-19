@@ -166,9 +166,37 @@ const PHOTOS={"Brian Armstrong enters the story":["brian.jpg","Brian Armstrong, 
 const stage=document.getElementById('stage'),fill=document.getElementById('fill'),altV=document.getElementById('altV'),count=document.getElementById('count');
 const sky=document.getElementById('sky'),stars=document.getElementById('stars');
 let i=-1,busy=false,audioStarted=false;
-/* Song: drop song.mp3 beside this file. Starts on first photo tap; silently fine if missing. */
-const song=new Audio('song.mp3');song.loop=true;song.preload='auto';song.addEventListener('error',()=>{});
-function startSong(){if(audioStarted)return;audioStarted=true;try{const p=song.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+/* BGM sections cut from the user's own song (the_grand_design.mp3), matched to the dive:
+   intro build for the early years, verse for the Coinbase rise, chorus drop for the Base
+   launch, driving section for Base growth, quiet breakdown for the hard chapters, and the
+   final chorus for the last stretch. One player only (reliable on phones): section changes
+   dip the volume, seek, and fade back in. No lyrics, no click sounds. */
+const BGM=[
+ {name:'intro',  from:-1,to:11,start:0,    end:19.8},   /* home + chapters 1-12 */
+ {name:'verse',  from:12,to:22,start:35.8, end:65.8},   /* chapters 13-23 Coinbase rise */
+ {name:'chorus', from:23,to:35,start:65.8, end:79.8},   /* chapters 24-36 Base launch */
+ {name:'drive',  from:36,to:45,start:85.8, end:109.8},  /* chapters 37-46 Base growth */
+ {name:'break',  from:46,to:53,start:110.2,end:125.8},  /* chapters 47-54 hard chapters */
+ {name:'final',  from:54,to:59,start:143.8,end:159.8}   /* chapters 55-60 final chorus */
+];
+const song=new Audio('song.mp3');song.preload='auto';song.addEventListener('error',()=>{});
+let bgmSeg=null,bgmFade=null,bgmTargetVol=1,bgmLooping=false;
+function segFor(n){return BGM.find(s=>n>=s.from&&n<=s.to)||BGM[0]}
+function fadeTo(vol,ms,done){clearInterval(bgmFade);const from=song.volume,t0=Date.now();
+ bgmFade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);song.volume=from+(vol-from)*k;
+  if(k>=1){clearInterval(bgmFade);if(done)done()}},40)}
+function playSeg(seg){bgmSeg=seg;document.body.dataset.bgm=seg.name;
+ try{song.currentTime=seg.start}catch(e){}
+ song.volume=0;const p=song.play();if(p&&p.catch)p.catch(()=>{});
+ fadeTo(song.muted?0:bgmTargetVol,900)}
+function startSong(){if(audioStarted)return;audioStarted=true;playSeg(segFor(i))}
+function syncBgm(){if(!audioStarted)return;const seg=segFor(i);
+ if(bgmSeg&&seg.name===bgmSeg.name)return;
+ fadeTo(0,550,()=>playSeg(seg))}
+/* loop inside the current section instead of running into the next part of the song */
+setInterval(()=>{if(!audioStarted||!bgmSeg||song.paused||bgmLooping)return;
+ if(song.currentTime>=bgmSeg.end-0.7){bgmLooping=true;const seg=bgmSeg;
+  fadeTo(0,350,()=>{bgmLooping=false;if(bgmSeg===seg)playSeg(seg)})}},250);
 const skies=["linear-gradient(#01030f,#04104a 55%,#0000ff33)","linear-gradient(#02103f,#07307e 55%,#0a5cff55)","linear-gradient(#07307e,#0a63c9 50%,#62c7ff88)","linear-gradient(#0a63c9,#3fb6e8 45%,#ffd9a0aa)","linear-gradient(#123a7a,#7a3a8e 48%,#ff8a5c99)","linear-gradient(#050a2a,#0a1e6e 45%,#0000ff66 80%,#00ffb033)"];
 function paint(){
  const p=i<0?0:(i+1)/C.length;
@@ -202,7 +230,7 @@ function render(cls){
  const card=stage.firstElementChild;if(cls)card.classList.add(cls);
  const ph=document.getElementById('photo');if(ph)ph.onclick=()=>{startSong();go(1)};
  const po=document.getElementById('portal');if(po)po.onclick=()=>go(1);
- paint();
+ paint();syncBgm();
 }
 function go(d){
  if(busy)return;let target=i+d;
@@ -229,7 +257,7 @@ const ctx=stars.getContext('2d');let W,H,pts=[];
 function size(){W=stars.width=innerWidth;H=stars.height=innerHeight;pts=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.9+.1}))}
 size();addEventListener('resize',size);
 (function draw(){ctx.clearRect(0,0,W,H);for(const p of pts){p.y+=p.z*1.6;if(p.y>H){p.y=-4;p.x=Math.random()*W}ctx.fillStyle=`rgba(200,225,255,${.35+p.z*.6})`;ctx.fillRect(p.x,p.y,p.z*2.2,p.z*7)}requestAnimationFrame(draw)})();
-document.getElementById('muteBtn').onclick=e=>{song.muted=!song.muted;e.currentTarget.textContent=song.muted?'✕':'♪';e.currentTarget.style.opacity=song.muted?.5:1};
+document.getElementById('muteBtn').onclick=e=>{song.muted=!song.muted;e.currentTarget.textContent=song.muted?'✕':'♪';e.currentTarget.style.opacity=song.muted?.5:1;if(!song.muted&&audioStarted)fadeTo(bgmTargetVol,400)};
 render('diveIn');
 </script>
 </body>
